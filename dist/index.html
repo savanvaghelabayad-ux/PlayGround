@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111b" />
+  <title>Iron Man: Neon Frontier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-D_v2E3yR.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DbYu1f59.css">
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas" aria-label="3D Iron Man city flight game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark"><span></span></div><div><div class="brand-title">STARK<span> / </span>INDUSTRIES</div><div class="brand-sub">ADVANCED FLIGHT SYSTEMS</div></div></div>
+      <div class="mission-tag"><i class="live-dot"></i><span>NEW YORK CITY</span><b>·</b><span>SECTOR 07</span></div>
+      <button class="icon-button" id="sound-btn" aria-label="Toggle sound"><span id="sound-icon">♪</span></button>
+    </header>
+
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="eyebrow-line"></span> ACTIVE DIRECTIVE <span class="mission-num">01 / 03</span></div>
+      <h1>LIGHT UP<br><em>THE SKY.</em></h1>
+      <p>Patrol the city. Collect arc cores.<br>Make sure the skyline stays safe.</p>
+      <div class="objective"><div class="objective-icon">⌖</div><div><strong>ARC CORE RUN</strong><small>Fly through the luminous rings</small></div><b id="core-count">0 <span>/ 5</span></b></div>
+      <div class="mission-progress"><i id="mission-progress"></i></div>
+      <button id="launch-btn" class="launch-button"><span>BEGIN FLIGHT</span><b>↗</b></button>
+      <div class="mission-foot"><span>✦ &nbsp;FLIGHT SYSTEMS ONLINE</span><span id="mission-state">STANDBY</span></div>
+    </section>
+
+    <div class="right-stack">
+      <section class="suit-card glass">
+        <div class="eyebrow">ARMOR SELECT <span class="mission-num">↑ / ↓</span></div>
+        <div class="suit-row"><div class="suit-swatch red"></div><div class="suit-name"><strong id="suit-name">MARK LXXXV</strong><small id="suit-desc">BLEEDING EDGE · BALANCED</small></div><div class="suit-switch"><button id="suit-prev" aria-label="Previous suit">‹</button><button id="suit-next" aria-label="Next suit">›</button></div></div>
+        <div class="suit-list" id="suit-list"></div>
+      </section>
+      <section class="system-card glass"><div class="system-head"><span>ARMOR STATUS</span><span class="system-online"><i></i> ONLINE</span></div><div class="status-line"><span>INTEGRITY</span><b id="health-value">100%</b></div><div class="status-bar"><i id="health-bar"></i></div><div class="status-line reactor-line"><span>ARC REACTOR</span><b><i class="tiny-reactor"></i> 98%</b></div><div class="status-bar cyan"><i></i></div></section>
+    </div>
+
+    <div class="bottom-left"><div class="compass"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><i class="compass-needle"></i><b id="heading">N 000°</b></div></div><div class="location"><strong>MANHATTAN</strong><span>ALT <b id="altitude">028</b> m &nbsp;·&nbsp; <span id="speed">000</span> km/h</span></div></div>
+    <div class="bottom-center"><div class="flight-meter"><span class="meter-label">THRUST</span><div class="meter-track"><i id="thrust-fill"></i></div><span id="thrust-value">00</span></div><div class="flight-help"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>FLY</span><i></i><kbd>SPACE</kbd><span>UP</span><i></i><kbd>SHIFT</kbd><span>BOOST</span></div></div>
+    <div class="bottom-right"><button class="action-button" id="boost-btn"><span class="action-icon">⚡</span><span>BOOST</span><kbd>SHIFT</kbd></button><button class="action-button fire" id="fire-btn"><span class="action-icon">✧</span><span>REPULSOR</span><kbd>CLICK</kbd></button></div>
+
+    <div id="toast" class="toast"></div>
+    <div id="start-overlay" class="start-overlay"><div class="start-copy"><span class="start-kicker">STARK FLIGHT INITIATIVE <i></i> LIVE</span><h2>OWN THE<br><em>HORIZON.</em></h2><p>A living city. A sky full of possibility.<br>Your armor is waiting.</p><button id="start-game" class="start-cta">SUIT UP <b>→</b></button><div class="start-hint">WASD TO FLY <span>·</span> SPACE TO ASCEND <span>·</span> CLICK TO FIRE</div></div><div class="start-glow"></div></div>
+    <div id="mission-complete" class="mission-complete glass"><div class="complete-star">✦</div><span class="eyebrow">DIRECTIVE COMPLETE</span><h2>CITY'S SAFE.<br><em>FOR NOW.</em></h2><p>All arc cores recovered. The skyline is yours.</p><button id="replay-btn" class="launch-button">FLY AGAIN <b>↗</b></button></div>
+    <div class="crosshair" id="crosshair"><i></i><b></b></div>
+    <div class="mobile-controls"><div class="touch-pad" id="touch-pad"><div class="touch-knob"></div></div><div class="touch-actions"><button id="touch-up">▲<small>UP</small></button><button id="touch-down">▼<small>DOWN</small></button><button id="touch-fire">✧<small>FIRE</small></button><button id="touch-boost">⚡<small>BOOST</small></button></div></div>
+    <div class="scanline"></div>
+  </div>
+</body>
+</html>
